@@ -221,12 +221,16 @@ fun SettingsScreen(settingsViewModel: SettingsViewModel, historyViewModel: Histo
                     Text(stringResource(R.string.settings_technical))
                     Text(stringResource(R.string.settings_license))
                     Text(stringResource(R.string.settings_changes))
+                    Text(stringResource(R.string.settings_github_updates))
                     Button(onClick = {
                         val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:"))
                         intent.putExtra(Intent.EXTRA_SUBJECT, context.getString(R.string.settings_feedback_subject))
                         runCatching { context.startActivity(intent) }
                     }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.settings_feedback)) }
-                    OutlinedButton(onClick = { Toast.makeText(context, context.getString(R.string.settings_current_test_version), Toast.LENGTH_SHORT).show() }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.settings_check_update)) }
+                    val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+                    OutlinedButton(onClick = { uriHandler.openUri("https://github.com/carbik007/ScanTool/releases/latest") }, Modifier.fillMaxWidth()) {
+                        Text(stringResource(R.string.settings_github_releases))
+                    }
                 }
             }
         }
