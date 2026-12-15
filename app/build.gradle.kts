@@ -20,8 +20,8 @@ android {
         applicationId = "cz.carbol.scantool"
         minSdk = 24
         targetSdk = 36
-        versionCode = releaseVersionCode ?: 28
-        versionName = releaseVersionName ?: "4.7.0"
+        versionCode = releaseVersionCode ?: 29
+        versionName = releaseVersionName ?: "4.7.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
