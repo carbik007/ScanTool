@@ -11,7 +11,9 @@ val releaseKeystorePath = providers.environmentVariable("SCANTOOL_KEYSTORE_FILE"
 android {
     namespace = "cz.carbol.scantool"
     compileSdk {
-        version = release(36)
+        version = release(37) {
+            minorApiLevel = 2
+        }
     }
 
     defaultConfig {
