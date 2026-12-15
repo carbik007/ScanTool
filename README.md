@@ -14,8 +14,8 @@ ScanTool je bezplatná Android aplikace, která spojuje digitální lupu, skener
 
 ## Aktuální výchozí verze
 
-- `versionName`: 4.7.0
-- `versionCode`: 28
+- `versionName`: 4.7.1
+- `versionCode`: 29
 - `minSdk`: 24 (Android 7.0)
 - `targetSdk`: 36
 - `compileSdk`: 36
