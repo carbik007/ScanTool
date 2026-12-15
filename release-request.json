@@ -1,6 +1,6 @@
 {
   "enabled": true,
-  "versionName": "4.7.0",
-  "versionCode": 28,
-  "notes": "Přesun projektu na GitHub, aktualizace stabilních Android komponent a zavedení automatických kontrol a vydávání."
+  "versionName": "4.7.1",
+  "versionCode": 29,
+  "notes": "Sekce O aplikaci nově vysvětluje aktualizace komponent přes GitHub a odkazuje na nejnovější vydání. Tato verze slouží také k ověření instalace přes 4.7.0 bez odinstalace."
 }
