@@ -10,15 +10,16 @@ ScanTool je bezplatná Android aplikace, která spojuje digitální lupu, skener
 - Smart Parser pro e-mail, telefon, web, VIN a sériová čísla,
 - lokální historie, export a sdílení,
 - rozhraní optimalizované pro telefon na výšku i na šířku,
+- automatická kontrola nové verze na GitHubu při spuštění,
 - bez reklam a analytického sledování.
 
 ## Aktuální výchozí verze
 
-- `versionName`: 4.7.1
-- `versionCode`: 29
+- `versionName`: 4.7.2
+- `versionCode`: 30
 - `minSdk`: 24 (Android 7.0)
 - `targetSdk`: 36
-- `compileSdk`: 36
+- `compileSdk`: 37.2
 
 ## Sestavení
 
@@ -40,4 +41,4 @@ Podepisovací klíč není uložen v repozitáři. Release workflow vyžaduje Gi
 
 ## Soukromí
 
-OCR a rozpoznávání kódů probíhá přímo v zařízení. Zdrojový projekt neobsahuje reklamní ani analytické SDK.
+OCR a rozpoznávání kódů probíhá přímo v zařízení. Při spuštění aplikace načítá veřejná metadata aktuálního vydání z GitHubu; obsah skenů ani fotky neposílá. Zdrojový projekt neobsahuje reklamní ani analytické SDK.
