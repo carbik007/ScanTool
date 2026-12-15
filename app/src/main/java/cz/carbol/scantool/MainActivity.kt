@@ -67,7 +67,7 @@ private fun StartupUpdateCheck() {
                 TextButton(onClick = {
                     available = null
                     try {
-                        uriHandler.openUri("https://github.com/carbik007/ScanTool/releases/tag/$tag")
+                        uriHandler.openUri("https://github.com/carbik007/ScanTool/releases/download/$tag/ScanTool-${tag.removePrefix("v")}.apk")
                     } catch (_: IllegalArgumentException) {
                         // No browser available.
                     }
