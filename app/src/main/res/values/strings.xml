@@ -109,7 +109,7 @@
     <string name="settings_technical">Technické zpracování ve spolupráci s OpenAI</string>
     <string name="settings_license">Licence: bezplatná aplikace bez záruky</string>
     <string name="settings_changes">Změny: Camera Core, Scanner Engine, Magnifier Engine a příprava lokalizace.</string>
-    <string name="settings_github_updates">Komponenty aplikace se aktualizují v projektu na GitHubu. Nové verze ScanToolu tam vycházejí jako podepsané APK.</string>
+    <string name="settings_github_updates">ScanTool při spuštění kontroluje nové verze na GitHubu. Stažení a instalaci potvrzuješ ručně.</string>
     <string name="settings_github_releases">Vydání na GitHubu</string>
     <string name="settings_feedback">Odeslat zpětnou vazbu</string>
     <string name="settings_check_update">Kontrola nové verze</string>
@@ -228,4 +228,8 @@
     <string name="settings_language_section">Jazyk</string>
     <string name="settings_language_description">Zvolený jazyk se použije v celé aplikaci včetně hlasového čtení.</string>
     <string name="language_selected">Vybraný jazyk</string>
+    <string name="update_available_title">Je dostupná nová verze</string>
+    <string name="update_available_message">ScanTool %1$s je připravený ke stažení na GitHubu.</string>
+    <string name="update_open_release">Otevřít vydání</string>
+    <string name="update_later">Později</string>
 </resources>
