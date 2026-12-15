@@ -1,6 +1,6 @@
 {
   "enabled": true,
-  "versionName": "4.7.2",
-  "versionCode": 30,
-  "notes": "Automatická kontrola nového stabilního vydání při spuštění ScanToolu. Pokud je dostupné novější APK, aplikace nabídne odkaz na GitHub. Stažení a instalace se potvrzují ručně."
+  "versionName": "4.7.3",
+  "versionCode": 31,
+  "notes": "Ověřovací vydání pro automatickou nabídku aktualizace z verze 4.7.2. Bez dalších funkčních změn."
 }
