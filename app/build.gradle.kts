@@ -18,7 +18,7 @@ android {
 
     defaultConfig {
         applicationId = "cz.carbol.scantool"
-        minSdk = 23
+        minSdk = 24
         targetSdk = 36
         versionCode = releaseVersionCode ?: 28
         versionName = releaseVersionName ?: "4.7.0"
