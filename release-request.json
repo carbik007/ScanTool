@@ -1,6 +1,6 @@
 {
   "enabled": true,
-  "versionName": "4.7.3",
-  "versionCode": 31,
-  "notes": "Ověřovací vydání pro automatickou nabídku aktualizace z verze 4.7.2. Bez dalších funkčních změn."
+  "versionName": "4.7.4",
+  "versionCode": 32,
+  "notes": "Nabídka aktualizace nově odkazuje přímo na stažení podepsaného APK, bez mezikroku přes stránku vydání."
 }
