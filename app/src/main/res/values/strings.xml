@@ -230,6 +230,6 @@
     <string name="language_selected">Vybraný jazyk</string>
     <string name="update_available_title">Je dostupná nová verze</string>
     <string name="update_available_message">ScanTool %1$s je připravený ke stažení na GitHubu.</string>
-    <string name="update_open_release">Otevřít vydání</string>
+    <string name="update_open_release">Stáhnout APK</string>
     <string name="update_later">Později</string>
 </resources>
