@@ -1,0 +1,87 @@
+name: Build signed release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - release-request.json
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scantool-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Read release request
+        id: release
+        shell: bash
+        run: |
+          VERSION_NAME=$(jq -r '.versionName' release-request.json)
+          VERSION_CODE=$(jq -r '.versionCode' release-request.json)
+          NOTES=$(jq -r '.notes' release-request.json)
+          ENABLED=$(jq -r '.enabled // false' release-request.json)
+          test -n "$VERSION_NAME" && test "$VERSION_NAME" != "null"
+          test "$VERSION_CODE" -gt 0
+          echo "version_name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
+          echo "version_code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
+          echo "enabled=$ENABLED" >> "$GITHUB_OUTPUT"
+          {
+            echo 'notes<<EOF'
+            echo "$NOTES"
+            echo 'EOF'
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Set up JDK 17
+        if: github.event_name == 'workflow_dispatch' || steps.release.outputs.enabled == 'true'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        if: github.event_name == 'workflow_dispatch' || steps.release.outputs.enabled == 'true'
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Restore signing key
+        if: github.event_name == 'workflow_dispatch' || steps.release.outputs.enabled == 'true'
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.SCANTOOL_KEYSTORE_BASE64 }}
+        run: |
+          test -n "$KEYSTORE_BASE64"
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/scantool-upload-key.jks"
+
+      - name: Test and build signed APK
+        if: github.event_name == 'workflow_dispatch' || steps.release.outputs.enabled == 'true'
+        env:
+          SCANTOOL_VERSION_NAME: ${{ steps.release.outputs.version_name }}
+          SCANTOOL_VERSION_CODE: ${{ steps.release.outputs.version_code }}
+          SCANTOOL_KEYSTORE_FILE: ${{ runner.temp }}/scantool-upload-key.jks
+          SCANTOOL_KEYSTORE_PASSWORD: ${{ secrets.SCANTOOL_KEYSTORE_PASSWORD }}
+          SCANTOOL_KEY_ALIAS: ${{ secrets.SCANTOOL_KEY_ALIAS }}
+          SCANTOOL_KEY_PASSWORD: ${{ secrets.SCANTOOL_KEY_PASSWORD }}
+        run: ./gradlew --no-daemon clean testDebugUnitTest lintRelease assembleRelease
+
+      - name: Prepare APK
+        if: github.event_name == 'workflow_dispatch' || steps.release.outputs.enabled == 'true'
+        shell: bash
+        run: cp app/build/outputs/apk/release/app-release.apk "ScanTool-${{ steps.release.outputs.version_name }}.apk"
+
+      - name: Create GitHub Release
+        if: github.event_name == 'workflow_dispatch' || steps.release.outputs.enabled == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.release.outputs.version_name }}
+          name: ScanTool ${{ steps.release.outputs.version_name }}
+          body: ${{ steps.release.outputs.notes }}
+          files: ScanTool-${{ steps.release.outputs.version_name }}.apk
+          fail_on_unmatched_files: true
