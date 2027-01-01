@@ -86,7 +86,7 @@ jobs:
 
       - name: Create GitHub Release
         if: github.event_name == 'workflow_dispatch' || steps.release.outputs.enabled == 'true'
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: v${{ steps.release.outputs.version_name }}
           name: ScanTool ${{ steps.release.outputs.version_name }}
